@@ -1,0 +1,262 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces — Deep Black, Charcoal & Dark Grey */
+  --bg-canvas: #08080a;
+  --bg-surface: rgba(18, 18, 20, 0.94);
+  --bg-surface-solid: #101012;
+  --bg-surface-muted: rgba(24, 24, 27, 0.72);
+  --bg-elevated: #18181b;
+  --bg-hover: #222226;
+  --bg-input: #0e0e10;
+  --bg-overlay: rgba(0, 0, 0, 0.78);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Text Hierarchy */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Electric Blue Accent — Single Restrained Accent */
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #3b82f6;
+  --accent-primary-contrast: #ffffff;
+  --accent-primary-soft: rgba(37, 99, 235, 0.12);
+  --accent-primary-border: rgba(37, 99, 235, 0.35);
+  --accent-primary-glow: rgba(37, 99, 235, 0.22);
+
+  /* Status Colors */
+  --status-active-bg: rgba(34, 197, 94, 0.12);
+  --status-active-border: rgba(34, 197, 94, 0.35);
+  --status-active-text: #4ade80;
+
+  --status-warning-bg: rgba(234, 179, 8, 0.12);
+  --status-warning-border: rgba(234, 179, 8, 0.35);
+  --status-warning-text: #facc15;
+
+  --status-error-bg: rgba(239, 68, 68, 0.12);
+  --status-error-border: rgba(239, 68, 68, 0.35);
+  --status-error-text: #f87171;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-panel: 0 20px 48px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--border-subtle);
+  --shadow-control: 0 8px 24px -6px rgba(0, 0, 0, 0.75);
+  --shadow-glow-accent: 0 0 16px var(--accent-primary-glow), 0 0 0 3px var(--accent-primary-border);
+  --shadow-neon-icon: drop-shadow(0 0 6px var(--accent-primary-glow));
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+
+  /* Layout Dimensions */
+  --topnav-height: 56px;
+  --panel-width-left: 340px;
+  --panel-width-right: 340px;
+  --panel-gap: 16px;
+  --mic-button-size: 80px;
+
+  /* Transitions */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 120ms var(--ease-standard);
+  --transition-normal: 200ms var(--ease-standard);
+  --transition-slow: 300ms var(--ease-standard);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f4f5;
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-muted: #eaeaec;
+  --bg-elevated: #f4f4f5;
+  --bg-hover: #e4e4e7;
+  --bg-input: #fafafa;
+  --bg-overlay: rgba(15, 15, 18, 0.45);
+
+  --border-subtle: rgba(17, 17, 19, 0.06);
+  --border-default: rgba(17, 17, 19, 0.1);
+  --border-strong: rgba(17, 17, 19, 0.18);
+
+  --text-primary: #111113;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #2563eb;
+  --accent-primary-contrast: #ffffff;
+  --accent-primary-soft: rgba(29, 78, 216, 0.1);
+  --accent-primary-border: rgba(29, 78, 216, 0.32);
+  --accent-primary-glow: rgba(29, 78, 216, 0.18);
+
+  --status-active-bg: rgba(22, 163, 74, 0.1);
+  --status-active-border: rgba(22, 163, 74, 0.32);
+  --status-active-text: #16a34a;
+
+  --status-warning-bg: rgba(202, 138, 4, 0.1);
+  --status-warning-border: rgba(202, 138, 4, 0.32);
+  --status-warning-text: #ca8a04;
+
+  --status-error-bg: rgba(220, 38, 38, 0.1);
+  --status-error-border: rgba(220, 38, 38, 0.32);
+  --status-error-text: #dc2626;
+
+  --shadow-panel: 0 20px 48px -16px rgba(15, 15, 18, 0.18), 0 0 0 1px var(--border-subtle);
+  --shadow-control: 0 6px 18px -4px rgba(15, 15, 18, 0.14);
+  --shadow-glow-accent: 0 0 0 3px var(--accent-primary-border);
+  --shadow-neon-icon: none;
+
+  --scrollbar-thumb: rgba(17, 17, 19, 0.16);
+  --scrollbar-thumb-hover: rgba(17, 17, 19, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Utility classes */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle background animation - animated grid/gradient */
+html::before,
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34, 197, 94, 0.05), transparent),
+    linear-gradient(180deg, transparent 40%, rgba(37, 99, 235, 0.02) 100%);
+  animation: bgShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% {
+    opacity: 0.8;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02) translate(-1%, -1%);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+/* Optional: subtle grid overlay */
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: gridDrift 30s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 80px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  body::before,
+  html::after {
+    animation: none !important;
+  }
+}

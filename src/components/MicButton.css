@@ -1,0 +1,244 @@
+.mic-btn {
+  position: relative;
+  width: var(--mic-button-size);
+  height: var(--mic-button-size);
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-primary);
+  color: var(--accent-primary-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 32px -8px rgba(37, 99, 235, 0.5),
+    0 0 0 1px var(--accent-primary-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    color var(--transition-fast);
+  flex-shrink: 0;
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.mic-btn:hover:not(:disabled) {
+  transform: translateX(-50%) translateY(-2px);
+  background: var(--accent-primary-hover);
+  box-shadow:
+    0 12px 40px -10px rgba(37, 99, 235, 0.6),
+    0 0 0 1px var(--accent-primary-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.mic-btn:active:not(:disabled) {
+  transform: translateX(-50%) translateY(0) scale(0.98);
+}
+
+.mic-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mic-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+}
+
+/* Core icon area */
+.mic-btn__core {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.mic-btn__icon {
+  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.5));
+  transition: transform var(--transition-normal), opacity var(--transition-fast);
+}
+
+.mic-btn__stop-icon {
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+  color: var(--status-error-text);
+}
+
+.mic-btn__spinner {
+  animation: spin 1s linear infinite;
+  color: var(--accent-primary-contrast);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Listening state - blue pulse rings */
+.mic-btn.is-listening {
+  background: var(--accent-primary);
+}
+
+.mic-btn__ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  animation: micPulseOut 2s ease-out infinite;
+}
+
+.mic-btn__ring--1 {
+  animation-delay: 0s;
+}
+
+.mic-btn__ring--2 {
+  animation-delay: 0.6s;
+}
+
+.mic-btn__ring--3 {
+  animation-delay: 1.2s;
+}
+
+@keyframes micPulseOut {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Speaking state - green pulse rings */
+.mic-btn.is-speaking {
+  background: var(--status-active-text);
+  box-shadow:
+    0 8px 32px -8px rgba(34, 197, 94, 0.5),
+    0 0 0 1px var(--status-active-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mic-btn.is-speaking:hover:not(:disabled) {
+  background: #34d399;
+  box-shadow:
+    0 12px 40px -10px rgba(34, 197, 94, 0.6),
+    0 0 0 1px var(--status-active-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.mic-btn__speak-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--status-active-text);
+  opacity: 0;
+  pointer-events: none;
+  animation: speakPulseOut 1.8s ease-out infinite;
+}
+
+.mic-btn__speak-ring--1 {
+  animation-delay: 0s;
+}
+
+.mic-btn__speak-ring--2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes speakPulseOut {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Processing state */
+.mic-btn.is-processing {
+  background: var(--accent-primary);
+}
+
+.mic-btn.is-processing .mic-btn__icon {
+  opacity: 0;
+}
+
+/* Status indicator dot */
+.mic-btn__status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-canvas);
+  background: var(--text-muted);
+  transition: background var(--transition-fast);
+}
+
+.mic-btn.is-listening .mic-btn__status-dot {
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary-glow);
+}
+
+.mic-btn.is-speaking .mic-btn__status-dot {
+  background: var(--status-active-text);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.mic-btn.is-processing .mic-btn__status-dot {
+  background: var(--status-warning-text);
+  box-shadow: 0 0 8px var(--status-warning-bg);
+}
+
+/* Responsive sizing */
+@media (max-width: 1100px) {
+  .mic-btn {
+    --mic-button-size: 72px;
+  }
+
+  .mic-btn__icon,
+  .mic-btn__stop-icon,
+  .mic-btn__spinner {
+    size: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mic-btn {
+    --mic-button-size: 64px;
+    bottom: 24px;
+  }
+
+  .mic-btn__icon,
+  .mic-btn__stop-icon,
+  .mic-btn__spinner {
+    size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mic-btn {
+    --mic-button-size: 56px;
+  }
+
+  .mic-btn__icon,
+  .mic-btn__stop_icon,
+  .mic-btn__spinner {
+    size: 22px;
+  }
+}
