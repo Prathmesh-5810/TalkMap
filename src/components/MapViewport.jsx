@@ -1,26 +1,23 @@
 import { useRef, useState } from 'react'
-import {
-  Compass,
-  Layers,
-  LocateFixed,
-  MapPin,
-  Minus,
-  Plus,
-} from 'lucide-react'
+import { Compass, Layers, LocateFixed, Minus, Plus } from 'lucide-react'
 import {
   MAP_LAYERS,
   PREVIEW_POI_MARKERS,
   ROUTE_ALTERNATIVES,
 } from '../data/mapConfig'
+import { MapPinIcon } from './icons/MapPinIcon'
+import { MapPinCheckIcon } from './icons/MapPinCheckIcon'
+import { MapPinHouseIcon } from './icons/MapPinHouseIcon'
+import { PartyPopperIcon } from './icons/PartyPopperIcon'
 import './MapViewport.css'
 
 const MIN_ZOOM = 0.8
 const MAX_ZOOM = 2.2
 
 function PoiIcon({ category }) {
-  if (category === 'fuel') return <MapPin size={13} />
-  if (category === 'airport') return <MapPin size={13} />
-  return <MapPin size={13} />
+  if (category === 'fuel') return <MapPinIcon size={13} />
+  if (category === 'airport') return <MapPinHouseIcon size={13} />
+  return <MapPinCheckIcon size={13} />
 }
 
 export default function MapViewport({
@@ -266,6 +263,15 @@ export default function MapViewport({
           <span className="map-marker__tag">Start</span>
         </div>
 
+        {locationStatus === 'active' && (
+          <div
+            className="location-reached"
+            style={{ left: '28.75%', top: '62%' }}
+          >
+            <PartyPopperIcon size={32} />
+          </div>
+        )}
+
         {/* Preview POI Markers */}
         {PREVIEW_POI_MARKERS.map((poi) => {
           const isHighlighted =
@@ -297,7 +303,7 @@ export default function MapViewport({
           style={{ left: '71.875%', top: '33.03%' }}
         >
           <div className="map-marker__pin">
-            <MapPin size={18} strokeWidth={2.3} />
+            <MapPinCheckIcon size={18} strokeWidth={2.3} />
           </div>
           <span className="map-marker__dest-label">
             {destination || 'Destination (Preview)'}

@@ -176,6 +176,26 @@
   font-size: 12px;
 }
 
+.top-nav__weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.top-nav__weather svg {
+  color: var(--accent-primary);
+  filter: var(--shadow-neon-icon);
+}
+
 .top-nav__icon-btn {
   width: 36px;
   height: 36px;

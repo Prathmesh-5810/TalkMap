@@ -1,4 +1,5 @@
 import { Navigation, Settings, Bluetooth, BluetoothOff, ShieldCheck, ShieldAlert } from 'lucide-react'
+import { CloudSunIcon } from './icons/CloudSunIcon'
 import './TopNav.css'
 
 const GPS_LABELS = {
@@ -71,6 +72,10 @@ export default function TopNav({
         <div className={`top-nav__gps ${getGpsStatusClass()}`} title={gpsLabel}>
           {getGpsIcon()}
           <span className="top-nav__gps-text">{gpsLabel}</span>
+        </div>
+
+        <div className="top-nav__weather" title="Weather condition">
+          <CloudSunIcon size={14} />
         </div>
 
         <button

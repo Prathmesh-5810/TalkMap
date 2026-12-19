@@ -1,4 +1,5 @@
-import { Mic, Loader2, X } from 'lucide-react'
+import { Loader2, X } from 'lucide-react'
+import { MicIcon } from './icons/MicIcon'
 import './MicButton.css'
 
 export default function MicButton({
@@ -53,7 +54,7 @@ export default function MicButton({
         ) : showStopIcon ? (
           <X size={28} className="mic-btn__stop-icon" aria-hidden="true" />
         ) : (
-          <Mic size={28} className="mic-btn__icon" aria-hidden="true" />
+          <MicIcon size={28} className="mic-btn__icon" aria-hidden="true" />
         )}
       </span>
 

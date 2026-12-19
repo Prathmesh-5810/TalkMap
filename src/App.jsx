@@ -6,6 +6,7 @@ import AssistantTranscript from './components/AssistantTranscript'
 import MicButton from './components/MicButton'
 import SettingsModal from './components/SettingsModal'
 import TopNav from './components/TopNav'
+import { MeshFlow } from './components/background/MeshFlow'
 import { useGeolocation } from './hooks/useGeolocation'
 import { useVoiceAssistant } from './hooks/useVoiceAssistant'
 
@@ -83,6 +84,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <MeshFlow />
       <TopNav
         onStartNavigation={handleStartNavigation}
         onStopNavigation={handleStopNavigation}

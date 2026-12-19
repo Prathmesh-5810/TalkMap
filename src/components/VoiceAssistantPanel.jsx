@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   AudioLines,
-  Mic,
-  MicOff,
   Play,
   Send,
   Sparkles,
@@ -11,6 +9,8 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react'
+import { MicIcon } from './icons/MicIcon'
+import { MicOffIcon } from './icons/MicOffIcon'
 import { EXAMPLE_VOICE_PROMPTS } from '../data/mapConfig'
 import './VoiceAssistantPanel.css'
 
@@ -120,7 +120,7 @@ export default function VoiceAssistantPanel({
             aria-pressed={isListening}
             aria-label={isListening ? 'Stop listening' : 'Start voice command'}
           >
-            {isListening ? <MicOff size={22} /> : <Mic size={22} />}
+            {isListening ? <MicOffIcon size={22} /> : <MicIcon size={22} />}
           </button>
         </div>
 

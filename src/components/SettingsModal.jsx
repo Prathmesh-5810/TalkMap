@@ -1,6 +1,9 @@
 import { CheckCircle2, CircleAlert, ShieldCheck, Volume2, X } from 'lucide-react'
 import { MAP_LAYERS } from '../data/mapConfig'
+import { UiverseSwitch } from './ui/UiverseSwitch'
+import { GlassSlider } from './ui/GlassSlider'
 import './SettingsModal.css'
+import './ui/UiverseSwitch.css'
 
 export default function SettingsModal({
   isOpen,
@@ -63,14 +66,10 @@ export default function SettingsModal({
                   Read assistant notifications aloud via browser Speech Synthesis
                 </div>
               </div>
-              <button
-                type="button"
-                className={`settings-toggle ${spokenResponsesEnabled ? 'is-on' : ''}`}
-                onClick={onToggleSpokenResponses}
-                aria-pressed={spokenResponsesEnabled}
-              >
-                {spokenResponsesEnabled ? 'Enabled' : 'Muted'}
-              </button>
+              <UiverseSwitch
+                checked={spokenResponsesEnabled}
+                onChange={onToggleSpokenResponses}
+              />
             </div>
 
             <div className="settings-row">
@@ -80,15 +79,19 @@ export default function SettingsModal({
                   Current speed: {speechRate.toFixed(1)}x
                 </div>
               </div>
-              <input
-                type="range"
-                min="0.8"
-                max="1.4"
-                step="0.1"
+              <GlassSlider
                 value={speechRate}
-                onChange={(event) => onChangeSpeechRate(Number(event.target.value))}
-                aria-label="Speech rate"
-                className="settings-range"
+                min={0.8}
+                max={1.4}
+                step={0.1}
+                onValueChange={onChangeSpeechRate}
+                width={140}
+                thumbHeight={20}
+                height={6}
+                scheme="dark"
+                activeColor="#2563eb"
+                trackColor="rgba(255, 255, 255, 0.1)"
+                surface="rgba(16, 24, 40, 0.9)"
               />
             </div>
           </section>

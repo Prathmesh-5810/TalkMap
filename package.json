@@ -10,9 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@samasante/liquid-glass": "^0.1.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.83.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

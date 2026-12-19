@@ -1,0 +1,53 @@
+import { motion, useAnimation } from 'motion/react';
+import { forwardRef, useImperativeHandle, useRef } from 'react';
+
+export const MapPinIcon = forwardRef((props, ref) => {
+  const { className, size = 28, ...rest } = props;
+  const controls = useAnimation();
+  const isControlledRef = useRef(false);
+
+  useImperativeHandle(ref, () => {
+    isControlledRef.current = true;
+    return {
+      startAnimation: () => controls.start('animate'),
+      stopAnimation: () => controls.start('normal'),
+    };
+  });
+
+  return (
+    <div className={className} {...rest} ref={ref}>
+      <motion.svg
+        animate={controls}
+        fill="none"
+        height={size}
+        initial="normal"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        variants={{
+          normal: { y: 0 },
+          animate: { y: [0, -5, -3], transition: { duration: 0.5, times: [0, 0.6, 1] } },
+        }}
+        viewBox="0 0 24 24"
+        width={size}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+        <motion.circle
+          animate={controls}
+          cx="12"
+          cy="10"
+          initial="normal"
+          r="3"
+          variants={{
+            normal: { opacity: 1 },
+            animate: { opacity: [0, 1], pathLength: [0, 1], pathOffset: [0.5, 0], transition: { delay: 0.3, duration: 0.5, opacity: { duration: 0.1, delay: 0.3 } } },
+          }}
+        />
+      </motion.svg>
+    </div>
+  );
+});
+
+MapPinIcon.displayName = 'MapPinIcon';
